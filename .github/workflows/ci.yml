@@ -1,16 +1,14 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [development, main]
   push:
-    branches: [development, main]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,3 +21,15 @@ jobs:
       - name: Frontend
         working-directory: frontend
         run: npm ci && npm run lint && npm run build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Android debug build
+        working-directory: frontend
+        run: |
+          npx cap sync android
+          cd android && ./gradlew assembleDebug --no-daemon
