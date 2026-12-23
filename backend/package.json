@@ -1,6 +1,6 @@
 {
   "name": "historias-backend",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "API que sirve el mazo diario de historias y genera 5 historias nuevas por dia con Gemini",
   "type": "module",
